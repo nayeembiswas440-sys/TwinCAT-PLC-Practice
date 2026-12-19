@@ -1,17 +1,10 @@
-# TwinCAT Compiled, Binary and Temporary Files
+# TwinCAT 3 build & temporary artifacts
 _Boot/
 _CompileInfo/
 _Libraries/
 .vs/
 *.tpy
-*.bootdata
-*.bootdata-old
+*.bootdata*
 *.bak
-*.orig
 *.tmp
-*.suo
-*.user
-*.ncb
-*.sdf
-Sync_To_GitHub.bat
-New Text Document.txt
+*.orig

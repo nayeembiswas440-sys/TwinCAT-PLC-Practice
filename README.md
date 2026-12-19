@@ -1,15 +1,41 @@
-# Beckhoff TwinCAT 3 - Industrial PLC and Structured Text (ST) Practice
+# TwinCAT 3 PLC Practice & Commissioning Portfolio
 
-**Engineer:** Md. Nayeem Biswas | Diploma in Electrical Engineering
-**Focus:** IEC 61131-3 Structured Text (ST), Motor Control Logic, Timers, Counters and Industrial Sequencing
+Structured IEC 61131-3 (Beckhoff TwinCAT 3) practice projects by **Md. Nayeem Biswas**.
 
----
+## Indexed POUs (3 files found)
 
-## Practice Modules Index
+| Project Folder | POU File | Status |
+|---|---|---|
+| `Day 2 with timer` | `Day 2 with timer/Day 2 with timer/Untitled1/POUs/MAIN.TcPOU` | Scanned |
+| `Day 3 Counter` | `Day 3 Counter/Day 3 Counter/Day 3/POUs/MAIN.TcPOU` | Documented |
+| `Day1_MotorControl` | `Day1_MotorControl/Day1_MotorControl/PLC_Day1/POUs/MAIN.TcPOU` | Documented |
 
-- **Day 2 with timer**
-- **Day 3 Counter**
-- **Day1_MotorControl**
+## Engineering Summaries
 
----
-*Auto-synced cleanly from local TwinCAT 3 engineering workspace.*
+### Day 3 Counter — `Day 3 Counter/Day 3 Counter/Day 3/POUs/MAIN.TcPOU`
+
+| **Variable** | **Type** | **Role** |
+| --- | --- | --- |
+| `bStartButton` | `BOOL` | Input Start Button |
+| `bStopButton` | `BOOL` | Input Stop Button |
+| `bSystemRunning` | `BOOL` | System Running Flag |
+| `bBatchComplete` | `BOOL` | Batch Complete Flag |
+| `bResetCounter` | `BOOL` | Reset Counter Flag |
+| `fbTimer` | `TON` | Timer for Run Duration |
+| `fbRunDuration` | `TIME` | Duration of Run (4 seconds) |
+| `fbCounter` | `CTU` | Counter for Batch Completion |
+| `nTargetedBatch` | `UINT` | Target Batch Number (4) |
+| `nCurrentCycle` | `UINT` | Current Cycle Number |
+
+
+The provided Structured Text (ST) logic manages a simple batch processing system. When the start button is pressed and the stop button is not, the system begins running, and the counter is reset. If the stop button is pressed, the system stops, and the counter is reset. The timer runs for 4 seconds, and the counter increments until it reaches the target batch number. Once the target batch is completed, the system stops, and the batch complete flag is set.
+
+### Day1_MotorControl — `Day1_MotorControl/Day1_MotorControl/PLC_Day1/POUs/MAIN.TcPOU`
+
+| Variable Name | Type | Role | 
+| --- | --- | --- | 
+| `bStartButton` | BOOL | Input (Start Button) | 
+| `bStopButton` | BOOL | Input (Stop Button) | 
+| `bMotorRunning` | BOOL | Output (Motor Running Status) |
+
+The logic in the `MAIN` program is straightforward and handles the state of the motor based on the start and stop button inputs. When the start button (`bStartButton`) is pressed and the stop button (`bStopButton`) is not pressed, the motor running state (`bMotorRunning`) is set to `TRUE`. Conversely, if the stop button is pressed, the motor running state is set to `FALSE`. This simple state machine ensures the motor can only run when the start button is pressed and the stop button is not pressed.
