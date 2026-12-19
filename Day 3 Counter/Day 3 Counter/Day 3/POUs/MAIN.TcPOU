@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="MAIN" Id="{b54703bc-123c-4f9c-aad9-7e9db67d0c39}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+    bStartButton    : BOOL := FALSE;
+    bStopButton     : BOOL := FALSE;
+    bSystemRunning  : BOOL := FALSE;
+    bBatchComplete  : BOOL := FALSE;
+    bResetCounter   : BOOL := FALSE;
+    
+    fbTimer         : TON;
+    fbRunDuration   : TIME := T#4S;
+    
+    fbCounter       : CTU;
+    nTargetedBatch  : UINT := 4;
+    nCurrentCycle   : UINT := 0;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF bStartButton AND NOT bStopButton THEN
+    bSystemRunning := TRUE;
+    bResetCounter := FALSE;
+ELSIF bStopButton THEN
+    bSystemRunning := FALSE;
+    bResetCounter := TRUE;
+END_IF
+
+fbTimer(IN := bSystemRunning AND NOT fbTimer.Q, PT := fbRunDuration);
+
+fbCounter(
+    CU := fbTimer.Q,
+    Reset := bResetCounter,
+    PV := nTargetedBatch,
+    Q => bBatchComplete,
+    CV => nCurrentCycle
+);
+
+IF bBatchComplete THEN
+    bSystemRunning := FALSE;
+END_IF]]></ST>
+    </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="299" Count="19" />
+      <LineId Id="217" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

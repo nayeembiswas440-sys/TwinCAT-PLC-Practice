@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="MAIN" Id="{6f340013-b0a8-4089-8a71-1b8b0d64d9bf}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	bStartButton : BOOL := FALSE;
+	bStopButton : BOOL := FALSE;
+	bSystemRunning : BOOL := FALSE;
+	bMotorRunning : BOOL := FALSE;
+	
+	fbStartTimer : TON;
+	tStartUpDelay : TIME := T#5S;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF bStartButton AND NOT bStopButton THEN
+	bSystemRunning := TRUE;
+	ELSIF bStopButton THEN
+		bSYstemRunning := FALSE;
+		bMotorRunning := FALSE;
+END_IF;
+
+fbStartTimer (
+	IN := bSystemRunning,
+	PT := tStartUpDelay
+	);
+	
+IF fbStartTimer.Q THEN
+	bMotorRunning := TRUE;
+END_IF;]]></ST>
+    </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="46" Count="0" />
+      <LineId Id="51" Count="0" />
+      <LineId Id="53" Count="2" />
+      <LineId Id="52" Count="0" />
+      <LineId Id="57" Count="0" />
+      <LineId Id="56" Count="0" />
+      <LineId Id="58" Count="3" />
+      <LineId Id="63" Count="2" />
+    </LineIds>
+  </POU>
+</TcPlcObject>
