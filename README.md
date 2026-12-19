@@ -6,3 +6,4 @@
 
 | # | Project | Readable ST Code | Project Docs | Status |
 |---|---|---|---|---|
+| 1 | **Day1_MotorControl** | [MAIN.st](./Day1_MotorControl/MAIN.st) | [README.md](./Day1_MotorControl/README.md) | Published |
