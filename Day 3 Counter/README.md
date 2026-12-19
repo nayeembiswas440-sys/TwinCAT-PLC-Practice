@@ -22,4 +22,4 @@
 
 ## Logic & Commissioning Breakdown
 
-The logic in the Structured Text code manages a batch counting process. When the start button is pressed and the stop button is not, the system runs and resets the counter. A timer runs for 4 seconds, and a counter increments until it reaches the target batch number. If the counter completes, the system stops.
+The code implements a batch counter logic where `bStartButton` and `bStopButton` control the system's running state. The `fbTimer` ensures the system runs for 4 seconds, and `fbCounter` increments the cycle count until it reaches the target batch number, `nTargetedBatch`. When the batch is complete, `bBatchComplete` signals the end, and `bSystemRunning` is reset.
