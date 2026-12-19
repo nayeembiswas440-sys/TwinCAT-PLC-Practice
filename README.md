@@ -6,11 +6,25 @@ Structured IEC 61131-3 (Beckhoff TwinCAT 3) practice projects by **Md. Nayeem Bi
 
 | Project Folder | POU File | Status |
 |---|---|---|
-| `Day 2 with timer` | `Day 2 with timer/Day 2 with timer/Untitled1/POUs/MAIN.TcPOU` | Scanned |
+| `Day 2 with timer` | `Day 2 with timer/Day 2 with timer/Untitled1/POUs/MAIN.TcPOU` | Documented |
 | `Day 3 Counter` | `Day 3 Counter/Day 3 Counter/Day 3/POUs/MAIN.TcPOU` | Documented |
 | `Day1_MotorControl` | `Day1_MotorControl/Day1_MotorControl/PLC_Day1/POUs/MAIN.TcPOU` | Documented |
 
 ## Engineering Summaries
+
+### Day 2 with timer — `Day 2 with timer/Day 2 with timer/Untitled1/POUs/MAIN.TcPOU`
+
+| IEC Type | Variable Name | Role |
+| --- | --- | --- |
+| BOOL | `bStartButton` | Input (Start Button) |
+| BOOL | `bStopButton` | Input (Stop Button) |
+| BOOL | `bSystemRunning` | Output (System Running Status) |
+| BOOL | `bMotorRunning` | Output (Motor Running Status) |
+| TON | `fbStartTimer` | Timer Output (Start Timer) |
+| TIME | `tStartUpDelay` | Timer Delay (Start Up Delay) |
+
+
+The program `MAIN` manages the state of a system and a motor based on button inputs and a timer. When the start button is pressed and the stop button is not, the system starts running. If the stop button is pressed, the system and motor stop. A timer (`fbStartTimer`) is used to delay the motor start-up by 5 seconds after the system starts. Once the timer expires, the motor starts running.
 
 ### Day 3 Counter — `Day 3 Counter/Day 3 Counter/Day 3/POUs/MAIN.TcPOU`
 
